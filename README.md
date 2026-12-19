@@ -3,7 +3,7 @@
 > [!NOTE]
 > 这是一个**个人开源的非官方项目**，与 DeepSeek 官方（杭州深度求索人工智能基础技术研究有限公司）没有关联，也未获得官方背书。使用本扩展需要自备 [DeepSeek API Key](https://platform.deepseek.com/api_keys)，调用费用按 DeepSeek 官方 API 价格计费。
 
-![版本](https://img.shields.io/badge/version-1.0.1-4d6bfe)
+![版本](https://img.shields.io/badge/version-1.0.0-4d6bfe)
 ![许可证](https://img.shields.io/badge/license-MIT-green)
 
 <p align="center">
@@ -110,7 +110,7 @@
 
 ### 回答显示成原始 `**` / `##` 标记？
 
-v1.0.0 有一个显示时序问题：流式输出的最后一帧会把已经排版好的内容覆盖回纯文本。**1.0.1 已修复**。更新后如果当前窗口还显示旧内容，把侧边栏关掉再打开；旧版可以覆盖原文件夹后在 `edge://extensions` 点"重新加载"。
+早期开发版本有一个显示时序问题：流式输出的最后一帧会把已经排版好的内容覆盖回纯文本。**当前版本已修复**。如果界面还显示原始标记，把侧边栏关掉再打开；更新时覆盖原文件夹后在 `edge://extensions` 点"重新加载"。
 
 ### 可以用其他模型或网关吗？
 

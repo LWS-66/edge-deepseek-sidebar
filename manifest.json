@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "DeepSeek 侧边栏",
   "short_name": "DeepSeek",
-  "version": "1.0.1",
+  "version": "1.0.0",
   "description": "在 Edge 侧边栏中使用 DeepSeek 对话，可读取当前网页或选中文字作为上下文。",
   "minimum_chrome_version": "114",
   "permissions": [
