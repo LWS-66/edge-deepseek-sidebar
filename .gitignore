@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Packaged extension / build output
+*.zip
+*.crx
+*.pem
+dist/
+build/
+
+# Local secrets and logs
+.env
+.env.*
+*.key
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/

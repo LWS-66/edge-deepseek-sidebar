@@ -1,0 +1,14 @@
+{
+  "name": "edge-deepseek-sidebar",
+  "version": "1.0.1",
+  "private": true,
+  "type": "module",
+  "description": "DeepSeek sidebar extension for Microsoft Edge / Chromium browsers.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/"
+  }
+}

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DeepSeek 侧边栏</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-logo" src="icons/icon48.png" alt="">
+        <div class="brand-text">
+          <div class="brand-name">DeepSeek</div>
+          <div class="brand-sub" id="pageLabel" title="">未连接页面</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="newChatBtn" type="button" title="新对话" aria-label="新对话">＋</button>
+        <button class="icon-btn" id="settingsBtn" type="button" title="设置" aria-label="设置">⚙</button>
+      </div>
+    </header>
+
+    <section class="toolbar" aria-label="对话设置">
+      <div class="toolbar-row">
+        <select id="modelSelect" class="select" title="模型" aria-label="模型"></select>
+        <label class="toggle" title="是否启用思考模式">
+          <input type="checkbox" id="thinkingToggle">
+          <span>思考</span>
+        </label>
+        <select id="effortSelect" class="select select-effort" title="思考强度" aria-label="思考强度"></select>
+      </div>
+      <div class="toolbar-row">
+        <button class="tool-btn" id="readSelectionBtn" type="button" title="读取当前网页中选中的文字">读取选区</button>
+        <button class="tool-btn" id="readPageBtn" type="button" title="读取当前网页正文">读取整页</button>
+      </div>
+    </section>
+
+    <div id="contextBar" class="context-bar hidden" aria-live="polite"></div>
+
+    <main id="messages" class="messages">
+      <div class="empty-state" id="emptyState">
+        <img class="empty-logo" src="icons/icon128.png" alt="">
+        <h1>有什么可以帮你？</h1>
+        <p>当前页面的内容，可以直接读进来聊。</p>
+        <ul class="tips">
+          <li><kbd>读取整页</kbd> 把当前网页正文作为上下文</li>
+          <li>先在页面上选中一段文字，再点 <kbd>读取选区</kbd></li>
+          <li>也可以直接提问；API Key 在右上角 ⚙ 里设置</li>
+        </ul>
+      </div>
+    </main>
+
+    <footer class="composer">
+      <textarea id="input" rows="1" placeholder="问点什么…（Enter 发送，Shift+Enter 换行）"></textarea>
+      <div class="composer-actions">
+        <span id="status" class="status" aria-live="polite"></span>
+        <button id="sendBtn" class="primary-btn" type="button">发送</button>
+        <button id="stopBtn" class="danger-btn hidden" type="button">停止</button>
+      </div>
+    </footer>
+  </div>
+
+  <div id="settingsModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-card">
+      <h2 id="settingsTitle">设置</h2>
+      <label class="field">
+        <span>DeepSeek API Key</span>
+        <input id="apiKeyInput" type="password" autocomplete="off" spellcheck="false" placeholder="sk-...">
+      </label>
+      <p class="hint">Key 只保存在本机浏览器里，请求直接发往下面填写的地址。到
+        <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener noreferrer">DeepSeek 开放平台</a>
+        创建 Key，并确认账户有余额。
+      </p>
+      <label class="field">
+        <span>API 地址（可选）</span>
+        <input id="baseUrlInput" type="url" autocomplete="off" spellcheck="false" placeholder="https://api.deepseek.com">
+      </label>
+      <div class="modal-actions">
+        <button id="settingsCancelBtn" class="ghost-btn" type="button">取消</button>
+        <button id="settingsSaveBtn" class="primary-btn" type="button">保存</button>
+      </div>
+      <p class="hint note">个人制作的第三方扩展，与 DeepSeek 官方无关。</p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>
